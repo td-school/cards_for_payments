@@ -1,0 +1,863 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b2349">
+
+<title>TD SCHOOL | Ödəniş məlumatları</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #0b2349;
+    --blue: #174b91;
+    --red: #dc2626;
+    --green: #15803d;
+    --gray: #64748b;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: clamp(8px, 3vw, 30px);
+    background: #f0f4f9;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1e293b;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.payment-container {
+    width: 100%;
+    max-width: 850px;
+    min-width: 0;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,.08);
+}
+
+.header {
+    padding: clamp(25px, 6vw, 50px) 15px;
+    background: linear-gradient(135deg, #071b3d, #174b91);
+    color: white;
+    text-align: center;
+}
+
+.brand {
+    font-size: clamp(26px, 7vw, 42px);
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.slogan {
+    font-size: clamp(9px, 2.5vw, 12px);
+    letter-spacing: 1.5px;
+    color: #cbdcf5;
+    margin: 4px 0 22px;
+}
+
+.header h1 {
+    font-size: clamp(21px, 5vw, 30px);
+    line-height: 1.3;
+    margin: 0;
+}
+
+.header p {
+    font-size: 14px;
+    color: #dbeafe;
+    margin: 10px 0 0;
+}
+
+.content {
+    padding: clamp(12px, 4vw, 30px);
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    font-size: clamp(18px, 4vw, 24px);
+    line-height: 1.4;
+    margin: 25px 0 15px;
+}
+
+p {
+    margin: 0 0 12px;
+}
+
+.warning {
+    padding: clamp(15px, 4vw, 22px);
+    border: 2px solid #ef4444;
+    border-left: 6px solid var(--red);
+    background: #fff1f2;
+    color: #991b1b;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.warning-title {
+    font-size: clamp(19px, 5vw, 25px);
+    font-weight: 900;
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.warning-highlight {
+    background: var(--red);
+    color: white;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 14px;
+    text-align: center;
+    font-weight: 800;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 14px;
+}
+
+.bank-card {
+    min-width: 0;
+    background: linear-gradient(135deg, #ffffff, #f1f5f9);
+    border: 1px solid #dbe3ed;
+    border-radius: 15px;
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.bank-name {
+    color: #b91c1c;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.card-label {
+    font-size: 11px;
+    color: var(--gray);
+    margin: 4px 0 12px;
+}
+
+.card-number {
+    font-size: clamp(16px, 4.5vw, 23px);
+    font-weight: 800;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .5px;
+    margin: 10px 0 15px;
+    user-select: all;
+    overflow-wrap: anywhere;
+}
+
+.copy-btn {
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-radius: 9px;
+    background: #e2e8f0;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+    touch-action: manipulation;
+}
+
+.copy-btn:hover {
+    background: var(--navy);
+    color: white;
+}
+
+.copy-btn:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.copy-btn.copied {
+    background: #15803d;
+    color: white;
+}
+
+.m10-box {
+    margin-top: 25px;
+    padding: clamp(18px, 5vw, 35px) 15px;
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border: 2px solid #16a34a;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.recommended {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.m10-logo {
+    color: #166534;
+    font-size: clamp(40px, 12vw, 65px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin: 15px 0 8px;
+}
+
+.m10-label {
+    color: #166534;
+    font-size: 14px;
+}
+
+.m10-number {
+    color: #14532d;
+    font-size: clamp(25px, 7vw, 44px);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    margin: 12px 0;
+    user-select: all;
+    overflow-wrap: anywhere;
+}
+
+.m10-copy {
+    max-width: 340px;
+    background: #15803d;
+    color: white;
+    margin: 8px auto 15px;
+}
+
+.m10-copy:hover {
+    background: #14532d;
+}
+
+.m10-description {
+    color: #166534;
+    font-size: 14px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: clamp(12px, 3vw, 18px);
+}
+
+.step-number {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.step-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+}
+
+.step-text strong {
+    display: block;
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.final-warning {
+    margin-top: 25px;
+    padding: clamp(15px, 4vw, 25px);
+    background: #fff1f2;
+    border: 2px solid var(--red);
+    border-radius: 15px;
+    text-align: center;
+    color: #991b1b;
+}
+
+.final-title {
+    font-size: clamp(19px, 5vw, 25px);
+    font-weight: 900;
+    color: var(--red);
+    margin-bottom: 12px;
+}
+
+.final-number {
+    font-size: clamp(24px, 7vw, 36px);
+    font-weight: 900;
+    color: var(--red);
+    margin: 15px 0;
+    user-select: all;
+}
+
+.final-copy {
+    background: var(--red);
+    color: white;
+    max-width: 340px;
+}
+
+.final-copy:hover {
+    background: #991b1b;
+}
+
+.note {
+    color: var(--gray);
+    text-align: center;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.footer {
+    background: #071b3d;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.footer strong {
+    font-size: 19px;
+}
+
+.footer p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.footer small {
+    color: #b7c9e5;
+    font-size: 11px;
+}
+
+.toast {
+    position: fixed;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 30px);
+    padding: 13px 22px;
+    background: #166534;
+    color: white;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    z-index: 9999;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+.toast.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+
+    .payment-container {
+        border-radius: 15px;
+    }
+
+    .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    body {
+        padding: 5px;
+    }
+
+    .content {
+        padding: 10px;
+    }
+
+    .card-number {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+
+    .step {
+        gap: 8px;
+    }
+
+    .step-number {
+        flex-basis: 28px;
+        width: 28px;
+        height: 28px;
+    }
+
+    .m10-number,
+    .final-number {
+        letter-spacing: 0;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="payment-container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">TD SCHOOL</div>
+
+        <div class="slogan">
+            SPEAK ENGLISH, DECODE THE CODE
+        </div>
+
+        <h1>💳 Ödəniş etmək indi daha asandır!</h1>
+
+        <p>Kurs ödənişinizi rahatlıqla həyata keçirin.</p>
+
+    </header>
+
+    <main class="content">
+
+        <!-- WELCOME -->
+
+        <div class="welcome">
+
+            <p>Salam!</p>
+
+            <p>
+                İlk öncə <strong>TD SCHOOL</strong>-u seçib
+                bizimlə davam etdiyiniz üçün təşəkkür
+                edirik! 🙏
+            </p>
+
+            <p>
+                Kurs ödənişinizi aşağıdakı Kapital Bank
+                kartlarından biri və ya m10 vasitəsilə
+                həyata keçirə bilərsiniz.
+            </p>
+
+        </div>
+
+        <!-- WARNING -->
+
+        <div class="warning">
+
+            <div class="warning-title">
+                ⚠️ DİQQƏT! KART LİMİTİ
+            </div>
+
+            Əgər kartlardan birinin limiti dolubsa,
+            növbəti karta ödəniş edin.
+
+            <div class="warning-highlight">
+                BÜTÜN KARTLARIN LİMİTİ DOLUBSA,
+                ÖDƏNİŞİNİZİ m10 VASİTƏSİLƏ EDİN!
+            </div>
+
+        </div>
+
+        <!-- BANK CARDS -->
+
+        <h2>💳 Kapital Bank kartları</h2>
+
+        <div class="card-grid">
+
+            <div class="bank-card">
+
+                <div class="bank-name">KAPİTAL BANK</div>
+                <div class="card-label">KART 01</div>
+
+                <div class="card-number">
+                    5239 1517 1599 0563
+                </div>
+
+                <button type="button"
+                    class="copy-btn"
+                    onclick="copyNumber('5239151715990563', this)">
+                    📋 Kart nömrəsini kopyala
+                </button>
+
+            </div>
+
+            <div class="bank-card">
+
+                <div class="bank-name">KAPİTAL BANK</div>
+                <div class="card-label">KART 02</div>
+
+                <div class="card-number">
+                    4169 7388 7135 7871
+                </div>
+
+                <button type="button"
+                    class="copy-btn"
+                    onclick="copyNumber('4169738871357871', this)">
+                    📋 Kart nömrəsini kopyala
+                </button>
+
+            </div>
+
+            <div class="bank-card">
+
+                <div class="bank-name">KAPİTAL BANK</div>
+                <div class="card-label">KART 03</div>
+
+                <div class="card-number">
+                    4169 7388 7573 9843
+                </div>
+
+                <button type="button"
+                    class="copy-btn"
+                    onclick="copyNumber('4169738875739843', this)">
+                    📋 Kart nömrəsini kopyala
+                </button>
+
+            </div>
+
+            <div class="bank-card">
+
+                <div class="bank-name">KAPİTAL BANK</div>
+                <div class="card-label">KART 04</div>
+
+                <div class="card-number">
+                    4169 7388 5270 5932
+                </div>
+
+                <button type="button"
+                    class="copy-btn"
+                    onclick="copyNumber('4169738852705932', this)">
+                    📋 Kart nömrəsini kopyala
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- M10 PAYMENT -->
+
+        <section class="m10-box">
+
+            <div class="recommended">
+                ✓ TÖVSİYƏ OLUNAN ÖDƏNİŞ ÜSULU
+            </div>
+
+            <div class="m10-logo">m10</div>
+
+            <div class="m10-label">
+                TD SCHOOL-un m10 ödəniş nömrəsi
+            </div>
+
+            <div class="m10-number">
+                055 250 20 12
+            </div>
+
+            <button type="button"
+                class="copy-btn m10-copy"
+                onclick="copyNumber('0552502012', this)">
+                📋 m10 nömrəsini kopyala
+            </button>
+
+            <div class="m10-description">
+                Öz m10 hesabınızdan bu nömrəyə
+                kurs ödənişinizi göndərin.
+            </div>
+
+        </section>
+
+        <!-- M10 INSTRUCTIONS -->
+
+        <h2>📱 m10 ilə necə ödəniş etməli?</h2>
+
+        <p>
+            m10 vasitəsilə ödəniş etmək çox sadədir.
+            Aşağıdakı 5 addımı izləməyiniz kifayətdir.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">1</div>
+
+                <div class="step-text">
+
+                    <strong>m10 tətbiqini yükləyin</strong>
+
+                    App Store və ya Google Play vasitəsilə
+                    m10 tətbiqini telefonunuza yükləyin.
+
+                </div>
+
+            </div>
+
+            <div class="step">
+
+                <div class="step-number">2</div>
+
+                <div class="step-text">
+
+                    <strong>Öz m10 hesabınızı yaradın</strong>
+
+                    Şəxsi telefon nömrənizlə
+                    m10 tətbiqində qeydiyyatdan keçin.
+
+                </div>
+
+            </div>
+
+            <div class="step">
+
+                <div class="step-number">3</div>
+
+                <div class="step-text">
+
+                    <strong>Öz m10 balansınızı artırın</strong>
+
+                    Şəxsi bank kartınızdan öz m10
+                    hesabınıza kurs ödənişi üçün lazım
+                    olan məbləği əlavə edin.
+
+                </div>
+
+            </div>
+
+            <div class="step">
+
+                <div class="step-number">4</div>
+
+                <div class="step-text">
+
+                    <strong>TD SCHOOL-un nömrəsini daxil edin</strong>
+
+                    Pul göndərmə bölməsinə keçin və
+                    aşağıdakı nömrəni daxil edin:
+
+                    <p style="font-size:20px;
+                              font-weight:800;
+                              color:#15803d;
+                              margin-top:8px;">
+                        055 250 20 12
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="step">
+
+                <div class="step-number">5</div>
+
+                <div class="step-text">
+
+                    <strong>Ödənişinizi tamamlayın</strong>
+
+                    Alıcının məlumatlarını və məbləği
+                    yoxlayın, sonra ödənişinizi təsdiqləyin.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FINAL WARNING -->
+
+        <div class="final-warning">
+
+            <div class="final-title">
+                ❗ KART LİMİTİ DOLUB? PROBLEM DEYİL!
+            </div>
+
+            <p>
+                Yuxarıda qeyd olunan bütün Kapital Bank
+                kartlarının limiti dolubsa,
+                narahat olmayın.
+            </p>
+
+            <p>
+                <strong>
+                    İlk öncə öz bank kartınızdan öz m10
+                    balansınızı artırın. Daha sonra həmin
+                    məbləği TD SCHOOL-un aşağıdakı m10
+                    nömrəsinə göndərin.
+                </strong>
+            </p>
+
+            <div class="final-number">
+                055 250 20 12
+            </div>
+
+            <button type="button"
+                class="copy-btn final-copy"
+                onclick="copyNumber('0552502012', this)">
+                📋 m10 nömrəsini kopyala
+            </button>
+
+        </div>
+
+        <div class="note">
+            Ödəniş etməzdən əvvəl tətbiqdə göstərilən
+            limitləri və mümkün komissiyaları yoxlayın.
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <strong>TD SCHOOL</strong>
+
+        <p>Bizi seçdiyiniz üçün təşəkkür edirik! 🙏</p>
+
+        <small>Speak English, Decode The Code</small>
+
+    </footer>
+
+</div>
+
+<!-- COPY NOTIFICATION -->
+
+<div id="toast" class="toast"
+     role="status" aria-live="polite">
+    ✓ Nömrə uğurla kopyalandı!
+</div>
+
+<script>
+
+let toastTimer;
+
+async function copyNumber(number, button) {
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            await navigator.clipboard.writeText(number);
+
+        } else {
+
+            const input = document.createElement("textarea");
+
+            input.value = number;
+            input.setAttribute("readonly", "");
+            input.style.position = "fixed";
+            input.style.opacity = "0";
+
+            document.body.appendChild(input);
+
+            input.select();
+            input.setSelectionRange(0, number.length);
+
+            let success;
+
+            try {
+                success = document.execCommand("copy");
+            } finally {
+                input.remove();
+            }
+
+            if (!success) {
+                throw new Error("Copy unavailable");
+            }
+
+        }
+
+        const originalText =
+            button.dataset.originalText || button.textContent;
+
+        button.dataset.originalText = originalText;
+
+        button.textContent = "✓ Kopyalandı!";
+        button.classList.add("copied");
+
+        const toast = document.getElementById("toast");
+
+        toast.textContent = "✓ Nömrə uğurla kopyalandı!";
+        toast.style.background = "#166534";
+        toast.classList.add("show");
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(function () {
+            toast.classList.remove("show");
+        }, 2500);
+
+        clearTimeout(button.copyTimer);
+
+        button.copyTimer = setTimeout(function () {
+
+            button.textContent = originalText;
+            button.classList.remove("copied");
+
+        }, 2500);
+
+    } catch (error) {
+
+        window.prompt(
+            "Nömrəni əl ilə kopyalayın:",
+            number
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
