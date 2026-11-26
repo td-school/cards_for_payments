@@ -1,0 +1,419 @@
+
+<div class="td-payment">
+
+<style>
+.td-payment {
+    font-family: Arial, sans-serif;
+    max-width: 650px;
+    margin: 20px auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    overflow: hidden;
+    color: #1e293b;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    line-height: 1.6;
+}
+
+.td-payment * {
+    box-sizing: border-box;
+}
+
+.td-payment .td-header {
+    background: linear-gradient(135deg, #071b3d, #164b91);
+    color: #ffffff;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.td-payment .td-brand {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.td-payment .td-slogan {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #cbdcf5;
+    margin-bottom: 20px;
+}
+
+.td-payment .td-header h2 {
+    font-size: 24px;
+    margin: 0;
+    color: #ffffff;
+}
+
+.td-payment .td-content {
+    padding: 22px;
+}
+
+.td-payment .td-welcome {
+    font-size: 15px;
+    margin-bottom: 24px;
+}
+
+.td-payment .td-section-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 20px 0 12px;
+}
+
+.td-payment .td-warning {
+    background: #fff0f0;
+    border: 2px solid #ef4444;
+    border-left: 6px solid #dc2626;
+    color: #b91c1c;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 15px 0 20px;
+    font-size: 15px;
+}
+
+.td-payment .td-warning-title {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.td-payment .td-bank-card {
+    background: #f8fafc;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.td-payment .td-card-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.td-payment .td-card-number {
+    font-size: clamp(17px, 4.5vw, 23px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #102a56;
+    user-select: all;
+    overflow-wrap: anywhere;
+}
+
+.td-payment .td-m10-box {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 2px solid #16a34a;
+    border-radius: 16px;
+    padding: 24px 15px;
+    margin-top: 24px;
+    text-align: center;
+}
+
+.td-payment .td-recommended {
+    display: inline-block;
+    background: #15803d;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 30px;
+}
+
+.td-payment .td-m10-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: #166534;
+    margin: 10px 0 0;
+}
+
+.td-payment .td-m10-number {
+    font-size: clamp(25px, 7vw, 36px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #14532d;
+    margin: 10px 0;
+    user-select: all;
+}
+
+.td-payment .td-m10-description {
+    color: #166534;
+    font-size: 14px;
+}
+
+.td-payment .td-guide {
+    margin-top: 25px;
+}
+
+.td-payment .td-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+}
+
+.td-payment .td-step-number {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    background: #123b73;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.td-payment .td-step-text {
+    font-size: 14px;
+}
+
+.td-payment .td-step-text strong {
+    display: block;
+    font-size: 15px;
+    color: #123b73;
+    margin-bottom: 3px;
+}
+
+.td-payment .td-important {
+    background: #fff1f2;
+    border: 2px dashed #dc2626;
+    color: #b91c1c;
+    padding: 17px;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.td-payment .td-footer {
+    background: #071b3d;
+    color: #ffffff;
+    text-align: center;
+    padding: 22px 15px;
+    font-size: 14px;
+}
+
+.td-payment .td-footer small {
+    display: block;
+    color: #b7c9e5;
+    margin-top: 7px;
+}
+
+@media (max-width: 480px) {
+    .td-payment {
+        margin: 10px auto;
+        border-radius: 15px;
+    }
+
+    .td-payment .td-content {
+        padding: 15px;
+    }
+
+    .td-payment .td-header h2 {
+        font-size: 21px;
+    }
+}
+</style>
+
+<!-- BAŞLIQ -->
+
+<div class="td-header">
+    <div class="td-brand">TD SCHOOL</div>
+    <div class="td-slogan">
+        SPEAK ENGLISH, DECODE THE CODE
+    </div>
+    <h2>💳 Rahat və asan ödəniş</h2>
+</div>
+
+<div class="td-content">
+
+    <div class="td-welcome">
+        Salam!<br><br>
+        İlk öncə <strong>TD SCHOOL</strong>-u seçib 
+        bizimlə davam etdiyiniz üçün təşəkkür edirik! 🙏
+        <br><br>
+        Kurs ödənişinizi aşağıdakı kartlardan biri 
+        və ya m10 vasitəsilə həyata keçirə bilərsiniz.
+    </div>
+
+    <!-- KARTLAR -->
+
+    <div class="td-section-title">
+        💳 Kapital Bank kartları
+    </div>
+
+    <div class="td-warning">
+        <div class="td-warning-title">
+            ⚠️ DİQQƏT! KART LİMİTİ
+        </div>
+        Əgər kartlardan birinin limiti dolubsa, 
+        növbəti karta ödəniş edin.
+        <br><br>
+        <strong>
+            Bütün kartların limiti dolubsa, 
+            ödənişinizi m10 vasitəsilə həyata keçirin!
+        </strong>
+    </div>
+
+    <div class="td-bank-card">
+        <div class="td-card-label">KAPİTAL BANK — KART 01</div>
+        <div class="td-card-number">5239 1517 1599 0563</div>
+    </div>
+
+    <div class="td-bank-card">
+        <div class="td-card-label">KAPİTAL BANK — KART 02</div>
+        <div class="td-card-number">4169 7388 7135 7871</div>
+    </div>
+
+    <div class="td-bank-card">
+        <div class="td-card-label">KAPİTAL BANK — KART 03</div>
+        <div class="td-card-number">4169 7388 7573 9843</div>
+    </div>
+
+    <div class="td-bank-card">
+        <div class="td-card-label">KAPİTAL BANK — KART 04</div>
+        <div class="td-card-number">4169 7388 5270 5932</div>
+    </div>
+
+    <!-- M10 ÖDƏNİŞ -->
+
+    <div class="td-m10-box">
+
+        <div class="td-recommended">
+            ✓ TÖVSİYƏ OLUNAN ÖDƏNİŞ ÜSULU
+        </div>
+
+        <div class="td-m10-title">m10</div>
+
+        <div class="td-m10-description">
+            TD SCHOOL-un ödəniş nömrəsi
+        </div>
+
+        <div class="td-m10-number">
+            055 250 20 12
+        </div>
+
+        <div class="td-m10-description">
+            Nömrəni kopyalayın və öz m10 hesabınızdan 
+            ödənişinizi göndərin.
+        </div>
+
+    </div>
+
+    <!-- M10 TƏLİMAT -->
+
+    <div class="td-guide">
+
+        <div class="td-section-title">
+            📱 m10 ilə necə ödəniş edə bilərəm?
+        </div>
+
+        <p style="font-size:14px;color:#64748b;">
+            m10 vasitəsilə ödəniş etmək çox sadədir. 
+            Aşağıdakı addımları izləməyiniz kifayətdir.
+        </p>
+
+        <div class="td-step">
+            <div class="td-step-number">1</div>
+            <div class="td-step-text">
+                <strong>m10 tətbiqini yükləyin</strong>
+                App Store və ya Google Play vasitəsilə 
+                m10 tətbiqini telefonunuza yükləyin.
+            </div>
+        </div>
+
+        <div class="td-step">
+            <div class="td-step-number">2</div>
+            <div class="td-step-text">
+                <strong>Öz hesabınızı yaradın</strong>
+                Şəxsi telefon nömrənizlə m10 tətbiqində 
+                qeydiyyatdan keçin.
+            </div>
+        </div>
+
+        <div class="td-step">
+            <div class="td-step-number">3</div>
+            <div class="td-step-text">
+                <strong>Öz balansınızı artırın</strong>
+                Şəxsi bank kartınızdan öz m10 hesabınıza 
+                kurs ödənişi üçün lazım olan məbləği əlavə edin.
+            </div>
+        </div>
+
+        <div class="td-step">
+            <div class="td-step-number">4</div>
+            <div class="td-step-text">
+                <strong>TD SCHOOL-un m10 nömrəsini daxil edin</strong>
+                Pul göndərmə bölməsinə keçin və aşağıdakı 
+                nömrəni daxil edin:
+                <br>
+                <b style="color:#15803d;font-size:20px;">
+                    055 250 20 12
+                </b>
+            </div>
+        </div>
+
+        <div class="td-step">
+            <div class="td-step-number">5</div>
+            <div class="td-step-text">
+                <strong>Ödənişinizi tamamlayın</strong>
+                Alıcının məlumatlarını və məbləği yoxlayın, 
+                sonra ödənişinizi təsdiqləyin.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- VACİB XƏBƏRDARLIQ -->
+
+    <div class="td-important">
+
+        <strong style="font-size:17px;">
+            ❗ VACİB MƏLUMAT
+        </strong>
+
+        <br><br>
+
+        Əgər yuxarıda qeyd olunan bütün Kapital Bank 
+        kartlarının limiti dolubsa, narahat olmayın.
+
+        <br><br>
+
+        <strong>
+            Öz bank kartınızdan öz m10 balansınızı artırın, 
+            daha sonra həmin məbləği TD SCHOOL-un m10 
+            nömrəsinə göndərin.
+        </strong>
+
+        <br><br>
+
+        <div style="text-align:center;font-size:26px;
+                    font-weight:900;color:#dc2626;">
+            055 250 20 12
+        </div>
+
+        <br>
+
+        Ödəniş etməzdən əvvəl tətbiqdə göstərilən 
+        limitləri və mümkün komissiyaları yoxlayın.
+
+    </div>
+
+</div>
+
+<div class="td-footer">
+    Bizi seçdiyiniz üçün təşəkkür edirik! 🙏
+    <small>
+        TD SCHOOL — Speak English, Decode The Code
+    </small>
+</div>
+
+</div>
